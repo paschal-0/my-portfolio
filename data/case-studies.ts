@@ -102,6 +102,84 @@ function buildBaseCaseStudy(project: ProjectItem): Omit<CaseStudy, "nextSlug"> {
 type CaseStudyOverride = Partial<Omit<CaseStudy, "slug" | "projectTitle" | "category" | "nextSlug">>;
 
 const caseStudyOverrides: Record<string, CaseStudyOverride> = {
+  "cortexshield-enterprise-risk-intelligence": {
+    heroTitle: "CortexShield Enterprise Risk Intelligence Platform",
+    heroBadge: "AI Risk Intelligence - Event-Driven Detection",
+    problemStatement:
+      "Designing a production-grade platform that can score fraud, compliance, insider threat, and financial anomalies in real time while preserving explainability and auditability.",
+    businessContext: [
+      "Banks, insurers, and enterprise operators needed one intelligence layer to unify fragmented risk workflows and reduce delayed manual reviews.",
+      "CortexShield had to ingest high-volume events, produce explainable decisions quickly, and maintain governance controls for regulated environments."
+    ],
+    architectureOverview:
+      "CortexShield uses an API gateway and domain microservices for ingestion, feature scoring, orchestration, models, rules, graph analysis, alerts/cases, explainability, reporting, and dashboard BFF. The risk pipeline runs over Kafka with schema governance, outbox reliability patterns, and auditable security controls.",
+    architectureFigure:
+      "Fig 1.0: Event-driven enterprise risk platform with model inference, graph intelligence, explainability, and case management.",
+    impactMetrics: [
+      { label: "Decision Latency", value: "Real-time scoring", progress: 82 },
+      { label: "Coverage Domains", value: "Fraud, compliance, insider, anomaly" },
+      { label: "Explainability", value: "Built-in SHAP/LIME outputs" }
+    ],
+    coreStack: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "Kafka",
+      "Schema Registry",
+      "Avro Contracts",
+      "Scikit-learn",
+      "PyTorch",
+      "SHAP/LIME",
+      "Neo4j",
+      "Celery",
+      "Kubernetes",
+      "Kustomize",
+      "Alembic",
+      "Prometheus",
+      "OpenTelemetry"
+    ],
+    keyDecisions: [
+      {
+        title: "01. Domain-Aligned Microservice Segmentation",
+        description:
+          "Separated ingestion, risk scoring, orchestration, graph analytics, explainability, and reporting services to keep risk logic composable and independently deployable."
+      },
+      {
+        title: "02. Contract-Governed Event Streaming",
+        description:
+          "Used Kafka with Schema Registry and Avro-style contracts to enforce schema compatibility and prevent downstream breakage in risk pipelines."
+      },
+      {
+        title: "03. Explainability as a First-Class Output",
+        description:
+          "Integrated SHAP/LIME explanations into the decision path so analysts and auditors can review model rationale with each risk outcome."
+      }
+    ],
+    challenges: [
+      {
+        title: "Precision vs. Latency in Live Risk Flows",
+        description:
+          "Model quality and inference depth had to be balanced with strict real-time response requirements for operational decisioning.",
+        critical: true
+      },
+      {
+        title: "Governance in a Multi-Domain Pipeline",
+        description:
+          "Different risk domains required strict schema controls, audit trails, and reproducible event histories across independently evolving services."
+      },
+      {
+        title: "Operational Reliability Under Continuous Change",
+        description:
+          "Outbox patterns, structured logging, tokenized auth controls, and CI security gates were required to protect production integrity."
+      }
+    ],
+    lessons: [
+      "Event contract governance is essential for scaling ML-driven risk systems safely.",
+      "Explainability must ship with decisions, not as an afterthought.",
+      "Reliability patterns and security controls need to be embedded into architecture from day one."
+    ]
+  },
   "high-scale-distributed-engine": {
     heroTitle: "Global Settlement Engine",
     heroBadge: "Fintech Infrastructure - Distributed Core",

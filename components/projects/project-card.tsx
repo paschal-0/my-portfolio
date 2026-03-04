@@ -65,6 +65,13 @@ const categorySkinMap: Record<
     statusChip: "border-green-200/40 bg-green-300/10 text-green-100",
     tag: "border-lime-300/20 text-lime-100/90",
     panel: "hover:border-lime-300/45"
+  },
+  "Risk Intelligence": {
+    overlay: "from-teal-300/25 via-cyan-300/10 to-transparent",
+    categoryChip: "border-teal-200/55 bg-teal-300/18 text-teal-100",
+    statusChip: "border-cyan-200/45 bg-cyan-300/12 text-cyan-100",
+    tag: "border-teal-300/25 text-teal-100/90",
+    panel: "hover:border-teal-300/50"
   }
 };
 

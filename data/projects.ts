@@ -41,6 +41,23 @@ function makeProjectVisual(title: string, from: string, to: string): string {
 
 export const projectItems: ProjectItem[] = [
   {
+    slug: "cortexshield-enterprise-risk-intelligence",
+    caseStudySlug: "cortexshield-enterprise-risk-intelligence",
+    category: "Risk Intelligence",
+    title: "CortexShield",
+    description:
+      "Built an AI-powered enterprise risk intelligence platform that ingests events in real time and outputs explainable decisions for fraud, compliance, insider threat, and financial anomaly detection.",
+    tags: ["FastAPI", "Kafka", "PostgreSQL", "PyTorch", "Neo4j", "Kubernetes"],
+    imageUrl: makeProjectVisual("CortexShield", "#0f766e", "#0f172a"),
+    imageAlt: "CortexShield enterprise risk intelligence architecture visual",
+    role: "AI Systems Architect",
+    year: "2026",
+    impact: "Unified real-time risk decisions with explainability and reporting",
+    status: "Production",
+    featured: true,
+    liveUrl: "/projects"
+  },
+  {
     slug: "high-scale-distributed-engine",
     caseStudySlug: "high-scale-distributed-engine",
     category: "Fintech",
@@ -262,6 +279,7 @@ export const projectItems: ProjectItem[] = [
 
 export const projectFilters = [
   "All Projects",
+  "Risk Intelligence",
   "Fintech",
   "Fleet",
   "Procurement",
